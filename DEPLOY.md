@@ -28,12 +28,13 @@ Enquanto a API dorme, a fila também para. Os e-mails pendentes saem quando algu
 ## 1. Supabase: banco e fotos
 
 1. Crie uma conta e um projeto novo. Na região, escolha **East US (North Virginia)**, a mesma do Render. Guarde a senha do banco.
-2. **Banco:** clique em **Connect** e copie a URI do **Session pooler**. Ela tem este formato:
+2. **Banco:** clique em **Connect**, escolha **Direct > Session pooler** e anote o host e o usuário da URI. Ela tem este formato:
    ```
-   postgresql://postgres.SEU_REF:SUA_SENHA@aws-0-us-east-1.pooler.supabase.com:5432/postgres
+   postgresql://postgres.SEU_REF:[YOUR-DATABASE-PASSWORD]@aws-1-us-east-1.pooler.supabase.com:5432/postgres
    ```
-   Acrescente `?sslmode=require` no fim. Esse é o valor de `DB_URL`.
+   Daí saem `DB_HOST` (`aws-1-us-east-1.pooler.supabase.com`; confira o número depois de `aws-`), `DB_USERNAME` (`postgres.SEU_REF`) e `DB_PASSWORD` (a senha do banco).
    Use o *Session pooler*, não a conexão direta: a direta é só IPv6, e o Render não acessa.
+   Os dados vão em campos separados, e não numa `DB_URL`, porque uma senha com `@`, `/` ou `#` quebra a URL ("The database configuration URL is malformed").
 3. **Fotos:** em **Storage**, crie um bucket chamado `fotos` e marque como **Public**.
 4. Em **Storage > Settings > S3 Connection**, copie o **Endpoint** e a **Region**. Depois crie um par de chaves em **S3 Access Keys**.
 
@@ -62,14 +63,14 @@ Com um remetente de e-mail gratuito (Gmail, Outlook), as mensagens podem cair no
    ```bash
    php artisan key:generate --show
    ```
-2. No Render, vá em **New > Blueprint** e escolha o repositório `freelance-backend`. Ele lê o `render.yaml` e pede os valores marcados como `sync: false`:
+2. No Render, vá em **New > Blueprint** e escolha o repositório `freelance-backend`. Ele lê o `render.yaml` e pede os valores marcados como `sync: false`. Preencha **só no formulário do Render**: nunca escreva os valores no `render.yaml`, porque ele vai para o GitHub.
 
 | Variável | Valor |
 |---|---|
 | `APP_KEY` | a chave gerada no passo 1 (começa com `base64:`) |
-| `APP_URL` | `https://freelance-api.onrender.com` (confira o endereço que o Render mostrar) |
+| `APP_URL` | `https://freelance-api.onrender.com`. Se o nome estiver ocupado, o Render acrescenta um sufixo (como `freelance-api-tmtm`); confira depois do primeiro deploy |
 | `FRONTEND_URL` | por enquanto `https://exemplo.vercel.app`; troque no passo 4 |
-| `DB_URL` | a URI do Supabase |
+| `DB_HOST` / `DB_USERNAME` / `DB_PASSWORD` | do Supabase (`DB_PORT`, `DB_DATABASE` e `DB_SSLMODE` já vêm no `render.yaml`) |
 | `BREVO_API_KEY` / `MAIL_FROM_ADDRESS` | do Brevo |
 | `AWS_*` | do Supabase |
 

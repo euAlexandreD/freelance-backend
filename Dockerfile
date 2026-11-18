@@ -4,6 +4,11 @@ FROM dunglas/frankenphp:1-php8.4-bookworm
 
 RUN install-php-extensions pdo_pgsql pgsql intl zip opcache pcntl
 
+# A imagem oficial dá ao binário a permissão de abrir portas abaixo de 1024
+# (cap_net_bind_service). O Render não permite essa permissão, e o processo falha
+# com "Operation not permitted". Usamos a porta 8080, então ela não faz falta.
+RUN setcap -r /usr/local/bin/frankenphp
+
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app

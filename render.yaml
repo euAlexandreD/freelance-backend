@@ -31,8 +31,19 @@ services:
         value: info
       - key: DB_CONNECTION
         value: pgsql
-      - key: DB_URL
+      # Campos separados em vez de DB_URL: assim a senha pode ter qualquer símbolo.
+      - key: DB_HOST
         sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_DATABASE
+        value: postgres
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSLMODE
+        value: require
       - key: QUEUE_CONNECTION
         value: database
       - key: CACHE_STORE
