@@ -37,6 +37,12 @@ return [
 
     'mailers' => [
 
+        // API HTTP do Brevo (registrada no AppServiceProvider). Usada em produção, onde o
+        // provedor gratuito bloqueia as portas de SMTP.
+        'brevo' => [
+            'transport' => 'brevo',
+        ],
+
         'smtp' => [
             'transport' => 'smtp',
             'scheme' => env('MAIL_SCHEME'),

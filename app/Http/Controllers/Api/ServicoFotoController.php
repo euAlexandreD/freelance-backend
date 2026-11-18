@@ -28,7 +28,7 @@ class ServicoFotoController extends Controller
 
         foreach ($request->file('fotos') as $arquivo) {
             $servico->fotos()->create([
-                'path' => $arquivo->store("servicos/{$servico->id}", 'public'),
+                'path' => $arquivo->store("servicos/{$servico->id}", config('filesystems.uploads')),
                 'ordem' => ++$ordem,
             ]);
         }

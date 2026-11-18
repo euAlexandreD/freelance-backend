@@ -14,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo(fn () => null);
+
+        // Em produção toda requisição chega pelo proxy do provedor. Sem confiar nele, o IP visto
+        // seria sempre o do proxy, e os limites por IP (login, cadastro) valeriam para todos juntos.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

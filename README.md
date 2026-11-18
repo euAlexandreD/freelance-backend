@@ -6,7 +6,7 @@ O frontend (React) fica no repositório [freelance-frontend](https://github.com/
 
 ## Funcionalidades
 
-- **Contas**: cadastro, login e logout com token ([Laravel Sanctum](https://laravel.com/docs/sanctum)).
+- **Contas**: cadastro, login e logout com token ([Laravel Sanctum](https://laravel.com/docs/sanctum)) e recuperação de senha por e-mail.
 - **Perfis**: cliente e prestador, com foto, cidade/UF, telefone, título, bio e link de portfólio.
 - **Serviços**: título, categoria, descrição, preço (fixo, a partir de, por hora ou a combinar) e até 5 fotos. Podem ser pausados.
 - **Pedidos**: o cliente solicita, e o pedido passa pelos status `pendente → aceito → concluído`. Também pode terminar como `recusado` ou `cancelado`.
@@ -99,6 +99,10 @@ Para formatar o código:
 ./vendor/bin/pint
 ```
 
+## Deploy
+
+Para publicar uma versão de testes com serviços gratuitos (Render, Supabase, Vercel e Brevo), siga o [DEPLOY.md](DEPLOY.md).
+
 ## Endpoints
 
 Todas as rotas usam o prefixo `/api`. As rotas protegidas exigem o cabeçalho `Authorization: Bearer <token>`, com o token devolvido pelo login.
@@ -109,6 +113,8 @@ Todas as rotas usam o prefixo `/api`. As rotas protegidas exigem o cabeçalho `A
 |---|---|---|
 | `POST` | `/register` | Cadastro (`name`, `email`, `password`, `password_confirmation`) |
 | `POST` | `/login` | Login: devolve `user` e `token` |
+| `POST` | `/forgot-password` | Envia o link de redefinição de senha (`email`). Responde igual exista a conta ou não |
+| `POST` | `/reset-password` | Troca a senha (`token`, `email`, `password`, `password_confirmation`) e encerra todas as sessões |
 | `GET` | `/categorias-servico` | Lista de categorias |
 | `GET` | `/servicos` | Catálogo de serviços ativos. Filtros: `categoria_servico_id` e `perfil_prestador_id` |
 | `GET` | `/servicos/{id}` | Detalhes de um serviço |

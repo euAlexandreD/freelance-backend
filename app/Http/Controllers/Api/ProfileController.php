@@ -42,10 +42,10 @@ class ProfileController extends Controller
 
         if ($request->hasFile('avatar')) {
             if ($user->avatar_path) {
-                Storage::disk('public')->delete($user->avatar_path);
+                Storage::disk(config('filesystems.uploads'))->delete($user->avatar_path);
             }
 
-            $userData['avatar_path'] = $request->file('avatar')->store('avatars', 'public');
+            $userData['avatar_path'] = $request->file('avatar')->store('avatars', config('filesystems.uploads'));
         }
 
         $user->update($userData);

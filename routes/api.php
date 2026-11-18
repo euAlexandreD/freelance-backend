@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\AvaliacaoController;
 use App\Http\Controllers\Api\CategoriaServicoController;
 use App\Http\Controllers\Api\MensagemController;
+use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\PedidoController;
 use App\Http\Controllers\Api\PrestadorController;
 use App\Http\Controllers\Api\ProfileController;
@@ -15,6 +16,9 @@ use Illuminate\Support\Facades\Route;
 // Limita tentativas por IP para dificultar força bruta de senha e criação de contas em massa.
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+// Cada pedido de link manda um e-mail: o limite evita usar a rota para spam.
+Route::post('/forgot-password', [PasswordResetController::class, 'forgot'])->middleware('throttle:5,1');
+Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:10,1');
 
 Route::get('/categorias-servico', [CategoriaServicoController::class, 'index']);
 Route::get('/servicos', [ServicoController::class, 'index']);

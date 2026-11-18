@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Notifications\RedefinirSenha;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -40,8 +41,14 @@ class User extends Authenticatable implements HasLocalePreference
     protected function avatarUrl(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null,
+            get: fn () => $this->avatar_path ? Storage::disk(config('filesystems.uploads'))->url($this->avatar_path) : null,
         );
+    }
+
+    /** Usa o e-mail próprio, com o link para a tela do frontend em vez de uma rota web do Laravel. */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new RedefinirSenha($token));
     }
 
     /** E-mails e notificações sempre em português. */

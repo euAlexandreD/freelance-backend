@@ -19,13 +19,13 @@ class ServicoFoto extends Model
 
     protected static function booted(): void
     {
-        static::deleted(fn (ServicoFoto $foto) => Storage::disk('public')->delete($foto->path));
+        static::deleted(fn (ServicoFoto $foto) => Storage::disk(config('filesystems.uploads'))->delete($foto->path));
     }
 
     protected function url(): Attribute
     {
         return Attribute::make(
-            get: fn () => Storage::disk('public')->url($this->path),
+            get: fn () => Storage::disk(config('filesystems.uploads'))->url($this->path),
         );
     }
 

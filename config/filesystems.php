@@ -16,6 +16,13 @@ return [
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     /*
+    | Disco das fotos enviadas (avatares e fotos de serviço). Em desenvolvimento é o "public"
+    | (storage/app/public); em produção, "s3", para as fotos não sumirem a cada deploy.
+    */
+
+    'uploads' => env('UPLOADS_DISK', 'public'),
+
+    /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
